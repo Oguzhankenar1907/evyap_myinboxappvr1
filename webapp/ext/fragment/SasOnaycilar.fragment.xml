@@ -1,0 +1,94 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <VBox class="sapUiSmallMargin">
+        <Title
+            text="{i18n>sasOnaycilarTitle}"
+            level="H4"
+            class="sapUiSmallMarginBottom"/>
+
+        <Table
+            id="sasOnayciTable"
+            items="{
+                path: 'zinboxExt>/GetSasOnayciListSet',
+                filters: [{
+                    path: 'IvEbeln',
+                    operator: 'EQ',
+                    value1: ''
+                }],
+                parameters: {
+                    countMode: 'Inline'
+                }
+            }"
+            noDataText="{i18n>sasOnayciNoData}"
+            growing="false"
+            mode="None"
+            alternateRowColors="true">
+
+            <headerToolbar>
+                <OverflowToolbar>
+                    <Title text="{i18n>sasOnaycilarTitle}" level="H5"/>
+                    <ToolbarSpacer/>
+                    <Button
+                        icon="sap-icon://refresh"
+                        tooltip="{i18n>sasOnayciRefresh}"
+                        press=".onSasOnayciRefresh"/>
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <columns>
+                <Column width="3rem">
+                    <Text text="{i18n>sasOnayciSira}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>sasOnayciKullanici}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>sasOnayciAdi}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>sasOnayciSoyadi}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>sasOnayciTarihi}"/>
+                </Column>
+                <Column>
+                    <Text text="{i18n>sasOnayciSaati}"/>
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <ObjectNumber
+                            number="{zinboxExt>RowIndex}"
+                            emphasized="false"
+                            state="None"/>
+                        <Text text="{zinboxExt>Approver}"/>
+                        <Text text="{zinboxExt>Firstname}"/>
+                        <Text text="{zinboxExt>Lastname}"/>
+                        <Text text="{
+                            path: 'zinboxExt>Reldate',
+                            type: 'sap.ui.model.type.DateTime',
+                            formatOptions: {
+                                style: 'medium',
+                                strictParsing: true
+                            }
+                        }"/>
+                        <Text text="{
+                            path: 'zinboxExt>Reltime',
+                            type: 'sap.ui.model.type.Time',
+                            formatOptions: {
+                                style: 'short'
+                            }
+                        }"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+
+        </Table>
+    </VBox>
+
+</core:FragmentDefinition>

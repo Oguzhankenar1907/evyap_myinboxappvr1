@@ -30,6 +30,33 @@
       "texts": {
         "i18n": "i18n/i18n.properties"
       }
+    },
+    {
+      "changeType": "appdescr_ui5_addNewModel",
+      "content": {
+        "modelId": "zinboxExt",
+        "dataSource": "ZINBOX_EXT_SRV"
+      }
+    },
+    {
+      "changeType": "appdescr_app_addNewDataSource",
+      "content": {
+        "dataSourceId": "ZINBOX_EXT_SRV",
+        "dataSource": {
+          "uri": "/sap/opu/odata/sap/ZINBOX_EXT_SRV/",
+          "type": "OData",
+          "settings": {
+            "odataVersion": "2.0"
+          }
+        }
+      }
+    },
+    {
+      "changeType": "appdescr_ui5_addControllerExtension",
+      "content": {
+        "controllerName": "cross.fnd.fiori.inbox.view.TaskDetail",
+        "controllerExtensionName": "customer.app.variant1.ext.controller.TaskDetailExt"
+      }
     }
   ]
 }
