@@ -8,11 +8,11 @@
         "sapui5",
         "adaptation-project"
     ],
-    "dependencies": {},
     "devDependencies": {
         "@sap/ux-ui5-tooling": "1",
+        "@ui5/cli": "^4.0.51",
         "@ui5/task-adaptation": "^1.3.0",
-        "@ui5/cli": "^4.0.33"
+        "ui5-tooling-transpile": "^3.11.0"
     },
     "scripts": {
         "build": "ui5 build --exclude-task generateFlexChangesBundle generateComponentPreload minify --clean-dest",

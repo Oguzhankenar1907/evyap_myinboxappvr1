@@ -1,0 +1,38 @@
+{
+  "fileName": "id_1713770000000_2_codeExt",
+  "fileType": "change",
+  "changeType": "codeExt",
+  "moduleName": "customer/app/variant1/ext/controller/TaskDetailExt",
+  "reference": "customer.app.variant1",
+  "packageName": "$TMP",
+  "content": {
+    "codeRef": "ext/controller/TaskDetailExt.js"
+  },
+  "selector": {
+    "controllerName": "cross.fnd.fiori.inbox.view.TaskDetail"
+  },
+  "layer": "CUSTOMER_BASE",
+  "texts": {},
+  "namespace": "apps/cross.fnd.fiori.inbox/appVariants/customer.app.variant1/changes/",
+  "projectId": "customer.app.variant1",
+  "creation": "2026-04-22T11:40:00.000Z",
+  "originalLanguage": "TR",
+  "support": {
+    "generator": "Change.createInitialFileContent",
+    "service": "",
+    "user": "",
+    "sapui5Version": "1.120.38",
+    "sourceChangeFileName": "",
+    "compositeCommand": ""
+  },
+  "oDataInformation": {},
+  "dependentSelector": {},
+  "validAppVersions": {
+    "creation": "0.1.0",
+    "from": "0.1.0",
+    "to": "0.1.0"
+  },
+  "jsOnly": false,
+  "variantReference": "",
+  "appDescriptorChange": false
+}

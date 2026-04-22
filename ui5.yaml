@@ -12,7 +12,7 @@ customConfiguration:
     support:
       id: '@sap/generator-fiori'
       version: 1.22.0
-      toolsId: 8d0b53d8-6b41-4e2f-8cdc-3eeade04c55c
+      toolsId: 3c39d9a2-64ac-430d-9d53-46ec2eedf656
 server:
   customMiddleware:
     - name: fiori-tools-appreload
@@ -26,16 +26,16 @@ server:
       configuration:
         adp:
           target:
-            client: '100'
-            url: https://10.10.20.63:44300
-          ignoreCertErrors: true
+            client: '200'
+            url: https://fioriqa.evyap.com.tr:44301/
+          ignoreCertErrors: false
     - name: fiori-tools-proxy
       afterMiddleware: fiori-tools-preview
       configuration:
-        ignoreCertErrors: true # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
         backend:
-          - client: '100'
-            url: https://10.10.20.63:44300
+          - client: '200'
+            url: https://fioriqa.evyap.com.tr:44301/
             path: /sap
         ui5:
           path:
@@ -43,3 +43,13 @@ server:
             - /test-resources
           url: https://ui5.sap.com
           version: 1.120.38
+builder:
+  customTasks:
+    - name: ui5-tooling-transpile-task
+      afterTask: replaceVersion
+      configuration:
+        debug: true
+        omitSourceMaps: true
+        omitTSFromBuildResult: true
+        transformModulesToUI5:
+          overridesToOverride: true

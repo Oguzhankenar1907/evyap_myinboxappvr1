@@ -12,7 +12,7 @@
         <Table
             id="sasOnayciTable"
             items="{
-                path: 'zinboxExt>/GetSasOnayciListSet',
+                path: 'customer.zinboxExt>/GetSasOnayciListSet',
                 filters: [{
                     path: 'IvEbeln',
                     operator: 'EQ',
@@ -25,7 +25,8 @@
             noDataText="{i18n>sasOnayciNoData}"
             growing="false"
             mode="None"
-            alternateRowColors="true">
+            alternateRowColors="true"
+            busyIndicatorDelay="0">
 
             <headerToolbar>
                 <OverflowToolbar>
@@ -34,12 +35,13 @@
                     <Button
                         icon="sap-icon://refresh"
                         tooltip="{i18n>sasOnayciRefresh}"
-                        press=".onSasOnayciRefresh"/>
+                        press=".onSasOnayciRefresh"
+                        type="Transparent"/>
                 </OverflowToolbar>
             </headerToolbar>
 
             <columns>
-                <Column width="3rem">
+                <Column width="3rem" hAlign="Center">
                     <Text text="{i18n>sasOnayciSira}"/>
                 </Column>
                 <Column>
@@ -60,17 +62,17 @@
             </columns>
 
             <items>
-                <ColumnListItem>
+                <ColumnListItem vAlign="Middle">
                     <cells>
                         <ObjectNumber
-                            number="{zinboxExt>RowIndex}"
+                            number="{customer.zinboxExt>RowIndex}"
                             emphasized="false"
                             state="None"/>
-                        <Text text="{zinboxExt>Approver}"/>
-                        <Text text="{zinboxExt>Firstname}"/>
-                        <Text text="{zinboxExt>Lastname}"/>
+                        <Text text="{customer.zinboxExt>Approver}"/>
+                        <Text text="{customer.zinboxExt>Firstname}"/>
+                        <Text text="{customer.zinboxExt>Lastname}"/>
                         <Text text="{
-                            path: 'zinboxExt>Reldate',
+                            path: 'customer.zinboxExt>Reldate',
                             type: 'sap.ui.model.type.DateTime',
                             formatOptions: {
                                 style: 'medium',
@@ -78,7 +80,7 @@
                             }
                         }"/>
                         <Text text="{
-                            path: 'zinboxExt>Reltime',
+                            path: 'customer.zinboxExt>Reltime',
                             type: 'sap.ui.model.type.Time',
                             formatOptions: {
                                 style: 'short'

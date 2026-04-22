@@ -12,9 +12,7 @@
       "content": {
         "modelId": "i18n",
         "bundleUrl": "i18n/i18n.properties",
-        "supportedLocales": [
-          ""
-        ],
+        "supportedLocales": [""],
         "fallbackLocale": ""
       }
     },
@@ -25,37 +23,25 @@
       }
     },
     {
-      "changeType": "appdescr_app_setTitle",
-      "content": {},
-      "texts": {
-        "i18n": "i18n/i18n.properties"
-      }
-    },
-    {
       "changeType": "appdescr_ui5_addNewModel",
       "content": {
-        "modelId": "zinboxExt",
-        "dataSource": "ZINBOX_EXT_SRV"
-      }
-    },
-    {
-      "changeType": "appdescr_app_addNewDataSource",
-      "content": {
-        "dataSourceId": "ZINBOX_EXT_SRV",
         "dataSource": {
-          "uri": "/sap/opu/odata/sap/ZINBOX_EXT_SRV/",
-          "type": "OData",
-          "settings": {
-            "odataVersion": "2.0"
+          "customer.ZINBOX_EXT_SRV": {
+            "uri": "/sap/opu/odata/sap/ZINBOX_EXT_SRV/",
+            "type": "OData",
+            "settings": {
+              "odataVersion": "2.0"
+            }
+          }
+        },
+        "model": {
+          "customer.zinboxExt": {
+            "dataSource": "customer.ZINBOX_EXT_SRV",
+            "settings": {
+              "defaultBindingMode": "TwoWay"
+            }
           }
         }
-      }
-    },
-    {
-      "changeType": "appdescr_ui5_addControllerExtension",
-      "content": {
-        "controllerName": "cross.fnd.fiori.inbox.view.TaskDetail",
-        "controllerExtensionName": "customer.app.variant1.ext.controller.TaskDetailExt"
       }
     }
   ]
